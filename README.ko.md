@@ -57,6 +57,17 @@ macOS용 PDF 뷰어·편집기. PDF를 읽고, 찾고, 주석을 달고, 페이�
 - macOS 12 이상(Apple Silicon·Intel)
 - 한국어 글자 인식은 macOS 13 이상
 
+## 후원
+
+TheSentPDF가 도움이 되셨다면 개발을 후원해 주실 수 있습니다.
+
+- PayPal: [paypal.me/DAVIDKIM0716](https://www.paypal.me/DAVIDKIM0716)
+- Zelle: 은행 앱에서 아래 QR을 스캔해 주세요.
+
+<p align="left">
+  <img src="assets/support/zelle-qr.png" alt="Zelle 후원용 QR 코드" width="220" />
+</p>
+
 ## 오픈소스 고지
 
 이 앱이 쓰는 오픈소스 구성 요소와 라이선스는 앱의 **설정 → 오픈소스 고지**에서 볼 수 있다.

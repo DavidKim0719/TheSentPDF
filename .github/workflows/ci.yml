@@ -1,4 +1,4 @@
-# 모든 PR·main 푸시: 10절 품질 게이트(형식·린트·테스트·라이선스·프런트엔드).
+# 모든 PR·main 푸시: 품질 점검(형식·린트·테스트·라이선스·프런트엔드). 테스트 PDF는 저장소에 있는 것을 쓴다.
 name: ci
 on:
   pull_request:
@@ -10,7 +10,7 @@ on:
 jobs:
   check:
     if: github.event_name != 'schedule'
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -18,6 +18,8 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - uses: pnpm/action-setup@v4
+        with:
+          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -25,15 +27,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: PDFium
         run: scripts/fetch-pdfium.sh
-      - name: 테스트 코퍼스
-        run: |
-          swift scripts/make-corpus.swift tests/corpus
-          swift scripts/make-corpus-extra.swift tests/corpus
-          swift scripts/make-corpus-edit.swift tests/corpus/edit
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --release --workspace
-      - uses: EmbarkStudios/cargo-deny-action@v2
+      # cargo-deny-action은 Docker로 돌아 macOS 러너에서 쓸 수 없다.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - run: cargo deny check
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
@@ -41,10 +42,9 @@ jobs:
   # 손상 PDF 퍼징(긴 버전): 매주
   fuzz:
     if: github.event_name == 'schedule'
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: scripts/fetch-pdfium.sh
-      - run: swift scripts/make-corpus.swift tests/corpus && swift scripts/make-corpus-edit.swift tests/corpus/edit
       - run: TSP_FUZZ_ROUNDS=5000 cargo test --release -p tsp-render --test corrupt

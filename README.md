@@ -57,6 +57,17 @@ A PDF viewer and editor for macOS. Read, search, annotate, rearrange pages, edit
 - macOS 12 or later (Apple silicon or Intel)
 - Korean text recognition requires macOS 13 or later
 
+## Support
+
+If TheSentPDF is useful to you, you can support its development.
+
+- PayPal: [paypal.me/DAVIDKIM0716](https://www.paypal.me/DAVIDKIM0716)
+- Zelle: scan the QR below in your banking app.
+
+<p align="left">
+  <img src="assets/support/zelle-qr.png" alt="Zelle donation QR code" width="220" />
+</p>
+
 ## Open source notices
 
 The open source components this app uses, and their licenses, are listed in the app under **Settings → Open source notices**.
