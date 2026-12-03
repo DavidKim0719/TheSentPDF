@@ -59,4 +59,4 @@ A PDF viewer and editor for macOS. Read, search, annotate, rearrange pages, edit
 
 ## Open source notices
 
-The open source components this app uses, and their licenses, are listed in the app under **Settings → Open Source Notices**.
+The open source components this app uses, and their licenses, are listed in the app under **Settings → Open source notices**.
