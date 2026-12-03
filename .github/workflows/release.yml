@@ -9,7 +9,20 @@ on:
     tags: ["v*"]
 
 jobs:
+  # 서명 인증서가 아직 등록되지 않았으면 건너뛴다(그동안의 릴리스는 손으로 올린 비서명 DMG).
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      signing: ${{ steps.s.outputs.signing }}
+    steps:
+      - id: s
+        env:
+          CERT: ${{ secrets.APPLE_CERTIFICATE }}
+        run: echo "signing=$([ -n "$CERT" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+
   macos:
+    needs: check
+    if: needs.check.outputs.signing == 'yes'
     runs-on: macos-14
     permissions:
       contents: write
