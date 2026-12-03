@@ -1,0 +1,21 @@
+[package]
+name = "tsp-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tsp-core.workspace = true
+tsp-text.workspace = true
+pdfium-render.workspace = true
+image.workspace = true
+lru.workspace = true
+tracing.workspace = true
+serde.workspace = true
+tsp-edit.workspace = true
+
+[dev-dependencies]
+tsp-annot.workspace = true
+image.workspace = true
+lopdf = { version = "0.47", default-features = false }

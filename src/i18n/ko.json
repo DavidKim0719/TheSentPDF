@@ -1,0 +1,463 @@
+{
+  "common": {
+    "close": "닫기",
+    "cancel": "취소",
+    "save": "저장",
+    "open": "열기",
+    "delete": "삭제",
+    "deleteShortcut": "삭제 (⌫)",
+    "loading": "불러오는 중…",
+    "page": "{{page}}페이지"
+  },
+  "app": {
+    "openPdf": "PDF 열기 (⌘O)",
+    "dropHint": "또는 PDF 파일을 여기로 끌어다 놓으세요.",
+    "recentFiles": "최근 파일",
+    "dropOverlay": "여기에 놓으면 엽니다"
+  },
+  "tabs": {
+    "close": "탭 닫기",
+    "openFile": "파일 열기",
+    "unsaved": "저장하지 않은 변경"
+  },
+  "toolbar": {
+    "open": "열기",
+    "openTitle": "열기 (⌘O)",
+    "organize": "페이지 관리",
+    "organizeTitle": "페이지 관리: 순서·회전·삭제·삽입·병합·분할 (⌘⌥P)",
+    "sidebar": "사이드바",
+    "sidebarTitle": "사이드바 (⌘⌥S)",
+    "pageNumber": "페이지 번호",
+    "fitWidth": "폭 맞춤",
+    "fitPage": "쪽 맞춤",
+    "zoomOut": "축소 (⌘-)",
+    "zoomIn": "확대 (⌘+)",
+    "zoomToggle": "폭 맞춤 ↔ 쪽 맞춤 (⌘0 / ⌘9)",
+    "search": "검색",
+    "searchTitle": "검색 (⌘F)",
+    "undo": "실행 취소 (⌘Z)",
+    "redo": "다시 실행 (⇧⌘Z)",
+    "saveTitle": "저장 (⌘S)",
+    "tools": "도구",
+    "toolsTitle": "워터마크·보안·글자 인식·압축·변환·인쇄",
+    "print": "인쇄…"
+  },
+  "annot": {
+    "toolsLabel": "주석 도구",
+    "colorGroup": "색",
+    "colorLabel": "색: {{name}}",
+    "edit": "편집",
+    "copy": "복사",
+    "textPlaceholder": "텍스트 입력",
+    "textAria": "텍스트 상자 내용",
+    "notePlaceholder": "메모 입력",
+    "noteAria": "메모 내용",
+    "saveShortcut": "저장 (⌘↩)",
+    "tools": {
+      "select": {
+        "label": "선택",
+        "title": "선택 · 텍스트 선택 (Esc)"
+      },
+      "content": {
+        "label": "내용 편집",
+        "title": "내용 편집: 줄을 눌러 고치기 · ⌥클릭 문단 · 빈 곳을 눌러 새 글 · 이미지 옮기기·크기"
+      },
+      "highlight": {
+        "label": "형광펜",
+        "title": "하이라이트: 텍스트를 끌어 선택"
+      },
+      "underline": {
+        "label": "밑줄",
+        "title": "밑줄: 텍스트를 끌어 선택"
+      },
+      "strikeOut": {
+        "label": "취소선",
+        "title": "취소선: 텍스트를 끌어 선택"
+      },
+      "note": {
+        "label": "메모",
+        "title": "메모: 페이지를 클릭"
+      },
+      "freeText": {
+        "label": "텍스트",
+        "title": "텍스트 상자: 클릭하거나 끌어서 만들기"
+      },
+      "square": {
+        "label": "□",
+        "title": "사각형: 끌어서 그리기"
+      },
+      "circle": {
+        "label": "○",
+        "title": "원: 끌어서 그리기"
+      },
+      "ink": {
+        "label": "펜",
+        "title": "펜: 자유롭게 그리기"
+      },
+      "redact": {
+        "label": "가리기",
+        "title": "가리기: 끌어서 고른 영역의 글자·이미지를 지우고 검게 덮기"
+      }
+    },
+    "colors": {
+      "yellow": "노랑",
+      "green": "초록",
+      "blue": "파랑",
+      "pink": "분홍",
+      "red": "빨강",
+      "black": "검정"
+    },
+    "types": {
+      "highlight": "하이라이트",
+      "underline": "밑줄",
+      "strikeOut": "취소선",
+      "ink": "펜",
+      "square": "사각형",
+      "circle": "원",
+      "freeText": "텍스트 상자",
+      "note": "메모"
+    }
+  },
+  "dialogs": {
+    "password": {
+      "title": "암호로 보호된 문서",
+      "message": "{{file}}을(를) 열려면 암호를 입력하세요.",
+      "label": "암호",
+      "retry": "암호가 맞지 않습니다. 다시 입력하세요."
+    },
+    "close": {
+      "title": "변경 내용을 저장할까요?",
+      "message": "{{file}}에 저장하지 않은 주석이 있습니다. 저장하지 않으면 변경 내용이 사라집니다.",
+      "dontSave": "저장 안 함"
+    },
+    "recovery": {
+      "title": "저장하지 않은 변경 내용 복구",
+      "thisDocument": "이 문서",
+      "message": "{{file}}에 지난번 저장하지 못한 주석이 있습니다({{when}} 자동 백업). 복구한 뒤 저장해야 파일에 반영됩니다.",
+      "discard": "버리기",
+      "recover": "복구"
+    },
+    "quit": {
+      "title": "저장하지 않은 문서가 있습니다",
+      "quitWithoutSaving": "저장 안 하고 종료",
+      "saveAllAndQuit": "모두 저장하고 종료"
+    }
+  },
+  "sidebar": {
+    "thumbs": "썸네일",
+    "outline": "목차",
+    "annots": "주석",
+    "search": "검색",
+    "gotoPage": "{{page}}페이지로 이동",
+    "noAnnots": "주석이 없습니다. 툴바의 도구로 추가하세요.",
+    "outlineError": "목차를 읽을 수 없습니다.",
+    "noOutline": "이 문서에는 목차가 없습니다.",
+    "collapse": "접기",
+    "expand": "펼치기",
+    "untitled": "(제목 없음)"
+  },
+  "search": {
+    "placeholder": "문서에서 찾기",
+    "label": "검색어",
+    "caseSensitive": "대소문자 구분",
+    "wholeWord": "전체 단어",
+    "prev": "이전 (⌘⇧G)",
+    "next": "다음 (⌘G)",
+    "firstResult": "첫 결과 {{ms}}ms",
+    "count_one": "{{count}}건",
+    "count_other": "{{count}}건",
+    "searching_one": "찾는 중… {{count}}건",
+    "searching_other": "찾는 중… {{count}}건",
+    "truncated_one": "{{count}}건 (최대치에서 멈춤)",
+    "truncated_other": "{{count}}건 (최대치에서 멈춤)"
+  },
+  "viewer": {
+    "renderError": "이 페이지를 그릴 수 없습니다",
+    "region": "문서 페이지"
+  },
+  "content": {
+    "readonly": "이 페이지는 내용을 편집할 수 없습니다",
+    "imageTitle": "이미지: 끌어서 옮기기",
+    "resizeTitle": "크기 바꾸기 (⇧: 비율 무시)",
+    "textBlockTitle": "클릭: 줄 고치기 · ⌥클릭: 문단 고치기 · 끌기: 옮기기",
+    "textTitle": "클릭: 고치기 · 끌기: 옮기기",
+    "editorLabel": "텍스트 고치기",
+    "imageFilter": "이미지",
+    "insertImage": "이미지 넣기",
+    "insertImageTitle": "이미지 넣기: 현재 페이지 가운데에",
+    "replaceImage": "이미지 바꾸기",
+    "replaceImageTitle": "고른 이미지를 다른 그림으로",
+    "delete": "지우기",
+    "deleteTitle": "고른 것 지우기 (⌫)"
+  },
+  "organize": {
+    "pageCount_one": "{{count}}페이지",
+    "pageCount_other": "{{count}}페이지",
+    "selectedCount_one": "{{count}}페이지 선택됨",
+    "selectedCount_other": "{{count}}페이지 선택됨",
+    "rotateLeft": "⟲ 회전",
+    "rotateLeftTitle": "왼쪽으로 90° 회전",
+    "rotateRight": "⟳ 회전",
+    "rotateRightTitle": "오른쪽으로 90° 회전",
+    "blankPage": "빈 페이지",
+    "blankPageTitle": "고른 페이지 뒤(없으면 맨 끝)에 빈 페이지",
+    "importPdf": "PDF 추가·병합",
+    "importPdfTitle": "다른 PDF의 페이지를 고른 페이지 뒤(없으면 맨 끝)에 넣기",
+    "importPasswordError": "{{file}}: 암호가 걸린 PDF는 아직 가져올 수 없습니다.",
+    "extract": "추출",
+    "extractTitle": "고른 페이지를 새 PDF로 저장",
+    "extractDefaultName": "{{name}}-페이지",
+    "extracted_one": "{{count}}페이지를 {{file}}(으)로 저장했습니다.",
+    "extracted_other": "{{count}}페이지를 {{file}}(으)로 저장했습니다.",
+    "extractFailed": "추출하지 못했습니다: {{error}}",
+    "split": "분할…",
+    "splitTitle": "여러 PDF로 나누어 저장",
+    "hint": "끌어서 순서 변경 · ⌘/⇧ 클릭으로 여러 장 · 더블클릭으로 열기",
+    "splitDialog": {
+      "title": "PDF 분할",
+      "folderTitle": "분할한 파일을 저장할 폴더",
+      "done_one": "{{count}}개 파일로 나누어 저장했습니다: {{files}}",
+      "done_other": "{{count}}개 파일로 나누어 저장했습니다: {{files}}",
+      "failed": "분할하지 못했습니다: {{error}}",
+      "everyLabel": "몇 페이지마다",
+      "every": "페이지마다 나누기",
+      "byRanges": "범위마다 나누기",
+      "rangesPlaceholder": "예: 1-3, 4-10, 11-",
+      "rangesLabel": "페이지 범위",
+      "summary_one": "{{count}}개 파일이 만들어집니다. 저장하지 않은 변경도 포함됩니다.",
+      "summary_other": "{{count}}개 파일이 만들어집니다. 저장하지 않은 변경도 포함됩니다.",
+      "chooseFolder": "폴더 고르기…"
+    },
+    "ranges": {
+      "empty": "범위를 입력하세요. 예: 1-3, 4-10",
+      "invalid": "알 수 없는 범위: \"{{part}}\"",
+      "outOfRange": "범위를 벗어남: \"{{part}}\" (1–{{max}})"
+    }
+  },
+  "errors": {
+    "passwordRequired": "암호가 필요한 문서입니다.",
+    "wrongPassword": "암호가 맞지 않습니다.",
+    "noSuchDocument": "문서가 닫혔습니다.",
+    "pageOutOfRange": "페이지 범위를 벗어났습니다: {{page}}",
+    "io": "파일을 열 수 없습니다: {{message}}",
+    "pdf": "PDF를 읽을 수 없습니다: {{message}}",
+    "engine": "PDF 엔진 오류: {{message}}"
+  },
+  "settings": {
+    "title": "설정",
+    "open": "설정 (⌘,)",
+    "language": "언어",
+    "theme": "테마",
+    "themes": {
+      "system": "시스템",
+      "light": "라이트",
+      "dark": "다크"
+    },
+    "zoom": "기본 배율",
+    "zooms": {
+      "fitWidth": "폭 맞춤",
+      "fitPage": "쪽 맞춤"
+    },
+    "backup": "자동 백업",
+    "backupOff": "끔",
+    "seconds_one": "{{count}}초마다",
+    "seconds_other": "{{count}}초마다",
+    "minutes_one": "{{count}}분마다",
+    "minutes_other": "{{count}}분마다",
+    "backupHint": "저장하지 않은 변경을 백업해 두었다가, 앱이 갑자기 꺼지면 다음에 열 때 되살립니다.",
+    "notices": "오픈소스 고지…"
+  },
+  "notices": {
+    "title": "오픈소스 고지",
+    "intro": "TheSentPDF는 아래 오픈소스 소프트웨어를 씁니다. 항목을 누르면 라이선스 원문이 보입니다.",
+    "search": "이름이나 라이선스로 찾기",
+    "loading": "불러오는 중…",
+    "count_one": "{{count}}개 구성 요소",
+    "count_other": "{{count}}개 구성 요소"
+  },
+  "form": {
+    "highlight": "양식",
+    "highlightTitle": "양식 필드 {{count}}개 강조 표시",
+    "required": "필수"
+  },
+  "decor": {
+    "button": "워터마크·머리글",
+    "buttonTitle": "워터마크, 머리글/바닥글, 쪽 번호",
+    "title": "워터마크·머리글/바닥글",
+    "tabs": {
+      "watermark": "워터마크",
+      "headerFooter": "머리글/바닥글"
+    },
+    "kind": "워터마크 종류",
+    "text": "글자",
+    "image": "이미지",
+    "pickImage": "이미지 고르기…",
+    "noImage": "고른 이미지 없음",
+    "imageScale": "이미지 크기(페이지 폭)",
+    "textLabel": "글",
+    "textPlaceholder": "예: 대외비, DRAFT",
+    "size": "크기(pt)",
+    "color": "색",
+    "bold": "굵게",
+    "opacity": "불투명도",
+    "rotation": "회전",
+    "tiled": "페이지 전체에 반복",
+    "behind": "내용 뒤에 깔기",
+    "pages": "페이지",
+    "pageKinds": {
+      "all": "모든 페이지",
+      "odd": "홀수 페이지",
+      "even": "짝수 페이지",
+      "range": "범위"
+    },
+    "from": "시작 페이지",
+    "to": "끝 페이지",
+    "slots": {
+      "0": "위 왼쪽",
+      "1": "위 가운데",
+      "2": "위 오른쪽",
+      "3": "아래 왼쪽",
+      "4": "아래 가운데",
+      "5": "아래 오른쪽"
+    },
+    "tokens": "{page} 쪽 번호 · {total} 전체 쪽 수 · {date} 오늘 날짜",
+    "margin": "여백(pt)",
+    "start": "시작 번호",
+    "apply": "적용",
+    "removeWatermark": "워터마크 지우기",
+    "removeHeaderFooter": "머리글/바닥글 지우기",
+    "fileWatermark": "이 문서에는 이미 워터마크가 있습니다. 적용하면 새 워터마크로 바뀝니다.",
+    "fileHeaderFooter": "이 문서에는 이미 머리글/바닥글이 있습니다. 적용하면 새것으로 바뀝니다.",
+    "needText": "적용하려면 워터마크 글을 입력하세요.",
+    "needImage": "적용하려면 이미지를 고르세요.",
+    "needSlot": "적용하려면 칸 하나 이상에 글을 입력하세요."
+  },
+  "redact": {
+    "hint": "끌어서 가릴 영역을 표시하세요. 표시를 누르면 뺍니다.",
+    "layerLabel": "가릴 영역 고르기",
+    "leftover": "가린 영역 안에 지우지 못한 글자가 {{count}}개 있습니다(양식·그룹 안의 글 등). 확인하세요.",
+    "findPlaceholder": "찾아서 표시할 낱말",
+    "find": "모두 표시",
+    "found": "{{count}}곳 표시함",
+    "apply": "가리기 적용 ({{count}})",
+    "clear": "표시 지우기",
+    "removeMark": "이 표시 빼기"
+  },
+  "security": {
+    "button": "보안",
+    "buttonTitle": "문서 암호·권한",
+    "title": "문서 보안",
+    "userPassword": "여는 암호",
+    "confirm": "여는 암호 확인",
+    "userHint": "비워 두면 누구나 열 수 있고 아래 권한만 제한합니다.",
+    "permissions": "허용할 것",
+    "print": "인쇄",
+    "copy": "글·이미지 복사",
+    "edit": "페이지 편집",
+    "annotate": "주석·양식 채우기",
+    "ownerPassword": "권한 암호",
+    "ownerHint": "권한을 바꿀 때 필요한 암호. 비우면 여는 암호와 같습니다.",
+    "apply": "적용(저장할 때)",
+    "remove": "암호 없애기",
+    "mismatch": "여는 암호와 확인이 다릅니다.",
+    "nothing": "여는 암호를 넣거나 권한을 제한하세요.",
+    "needOwner": "권한만 제한하려면 권한 암호가 필요합니다.",
+    "statusNone": "이 문서에는 암호가 없습니다.",
+    "statusEncrypted": "이 문서는 암호로 보호되어 있습니다.",
+    "statusPendingSet": "저장하면 아래 암호가 적용됩니다.",
+    "statusPendingRemove": "저장하면 암호가 없어집니다.",
+    "nonAscii": "영문·숫자 외 글자(한글 등)가 든 암호는 macOS 미리보기에서 열리지 않을 수 있습니다. 다른 앱(Acrobat·Chrome 등)은 엽니다."
+  },
+  "ocr": {
+    "button": "글자 인식",
+    "buttonTitle": "스캔한 페이지의 글자를 인식해 검색·복사할 수 있게 하기(OCR)",
+    "title": "글자 인식(OCR)",
+    "intro": "스캔한 페이지의 한국어·영어 글자를 이 Mac에서 인식해 보이지 않는 글자 층으로 넣습니다. 화면 모습은 그대로이고 검색·선택·복사가 됩니다.",
+    "pages": "인식할 페이지",
+    "scopes": {
+      "checking": "글자가 없는 페이지 찾는 중…",
+      "scanned": "글자가 없는 페이지 ({{count}}쪽)",
+      "current": "현재 페이지 ({{page}}쪽)",
+      "all": "모든 페이지 ({{count}}쪽)"
+    },
+    "duplicateHint": "이미 글자가 있는 페이지는 같은 글이 두 번 검색될 수 있습니다.",
+    "start": "인식 시작",
+    "progress": "{{done}} / {{total}}쪽 인식함",
+    "done": "{{pages}}쪽에서 단어 {{words}}개를 인식했습니다. ⌘Z로 되돌릴 수 있습니다.",
+    "banner": "스캔한 문서 같습니다. 글자를 인식하면 검색·선택·복사할 수 있습니다."
+  },
+  "compress": {
+    "button": "압축",
+    "buttonTitle": "파일 크기 줄이기",
+    "title": "파일 크기 줄이기",
+    "intro": "지금 문서(편집 내용 포함)를 줄여 다른 이름으로 저장합니다. 열린 문서는 바뀌지 않습니다.",
+    "level": "압축 단계",
+    "levels": {
+      "low": {
+        "label": "낮음",
+        "desc": "화질을 거의 그대로 둡니다(인쇄용). 중복과 쓰지 않는 데이터만 정리합니다."
+      },
+      "medium": {
+        "label": "보통",
+        "desc": "화면·메일용. 큰 이미지를 150dpi 안팎으로 줄입니다."
+      },
+      "high": {
+        "label": "높음",
+        "desc": "가장 작게. 이미지를 100dpi 안팎으로 줄이고 더 압축합니다."
+      }
+    },
+    "calculating": "줄어든 크기를 계산하는 중…",
+    "preview": "{{from}} → 약 {{to}} ({{ratio}}% 줄어듦)",
+    "noGain": "이 단계로는 더 줄일 수 없습니다({{size}}).",
+    "save": "다른 이름으로 저장…",
+    "suffix": "압축",
+    "saved": "저장했습니다: {{name}} ({{size}}, {{ratio}}% 줄어듦)"
+  },
+  "convert": {
+    "exportButton": "이미지로 저장",
+    "exportButtonTitle": "페이지를 PNG·JPEG 파일로 저장",
+    "combineButton": "이미지→PDF",
+    "combineButtonTitle": "이미지 여러 장을 PDF 하나로",
+    "combineButtonLong": "이미지로 PDF 만들기",
+    "exportTitle": "페이지를 이미지로 저장",
+    "format": "형식",
+    "dpi": "해상도",
+    "dpis": {
+      "72": "72dpi (화면)",
+      "150": "150dpi (보통)",
+      "300": "300dpi (인쇄)",
+      "600": "600dpi (고해상도)"
+    },
+    "quality": "JPEG 품질",
+    "scopes": {
+      "all": "모든 페이지 ({{count}}쪽)",
+      "current": "현재 페이지 ({{page}}쪽)"
+    },
+    "exportHint": "고른 폴더에 {{name}}처럼 쪽마다 저장합니다. 같은 이름의 파일은 바뀝니다.",
+    "exportStart": "폴더 고르고 저장…",
+    "progress": "{{done}} / {{total}}쪽 저장함",
+    "exported": "{{count}}쪽을 저장했습니다: {{dir}}",
+    "combineTitle": "이미지로 PDF 만들기",
+    "combineIntro": "사진·스캔 이미지를 순서대로 한 PDF로 묶습니다. JPEG는 화질 손실 없이 그대로 들어갑니다.",
+    "files": "이미지 목록",
+    "up": "위로",
+    "down": "아래로",
+    "remove": "빼기",
+    "noFiles": "아직 고른 이미지가 없습니다.",
+    "addImages": "이미지 추가…",
+    "pageSize": "페이지 크기",
+    "layouts": {
+      "fit": "이미지에 맞춤",
+      "a4": "A4",
+      "letter": "Letter"
+    },
+    "margin": "여백",
+    "margins": {
+      "0": "없음",
+      "18": "좁게",
+      "36": "보통"
+    },
+    "make": "PDF 만들기…",
+    "defaultName": "이미지 모음"
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "tsp-annot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lopdf = { version = "0.47", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+getrandom = "0.3"
+image = { workspace = true, features = ["jpeg"] }
+thiserror.workspace = true
+tsp-edit.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

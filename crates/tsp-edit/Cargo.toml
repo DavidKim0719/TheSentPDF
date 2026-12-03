@@ -1,0 +1,19 @@
+[package]
+name = "tsp-edit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lopdf = { version = "0.47", default-features = false }
+ttf-parser = "0.25"
+subsetter = "0.2"
+serde.workspace = true
+thiserror.workspace = true
+image.workspace = true
+miniz_oxide = "0.8"
+memmap2 = "0.9"
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+tsp-core = { path = "crates/tsp-core" }
+tsp-render = { path = "crates/tsp-render" }
+tsp-text = { path = "crates/tsp-text" }
+tsp-annot = { path = "crates/tsp-annot" }
+tsp-edit = { path = "crates/tsp-edit" }
+pdfium-render = { version = "0.9.6", default-features = false, features = ["pdfium_latest", "thread_safe", "image_latest"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+lru = "0.19"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

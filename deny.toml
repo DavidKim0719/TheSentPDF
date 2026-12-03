@@ -1,0 +1,50 @@
+# cargo deny check: 라이선스(GPL/AGPL 차단)·보안 권고·출처 검사. 개발 문서 12절.
+[graph]
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+all-features = false
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+  # ttf-parser 유지보수 중단(취약점 아님). tsp-edit가 시스템·사용자 글꼴 폴더의 글꼴만 읽는다
+  # (PDF 안의 글꼴은 읽지 않음). 후속 과제: skrifa로 옮기기(ADR 0005).
+  { id = "RUSTSEC-2026-0192", reason = "unmaintained only; parses local system fonts, not document input" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+unused-allowed-license = "allow"
+# 상용 배포와 함께 쓸 수 있는 허용형 라이선스만. GPL·LGPL·AGPL·SSPL 등은 목록에 없으므로 막힌다.
+allow = [
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "CC0-1.0",
+  "0BSD",
+  "BSL-1.0",
+  "MPL-2.0",
+  "CDLA-Permissive-2.0",
+]
+
+[licenses.private]
+# 우리 크레이트(publish = false)는 검사하지 않는다.
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

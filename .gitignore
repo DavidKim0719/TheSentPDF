@@ -1,0 +1,13 @@
+/target
+/node_modules
+/dist
+/vendor/pdfium/libpdfium.dylib
+/src-tauri/gen
+.DS_Store
+
+# 설계·분석·배포 문서는 로컬에만 둔다(저장소에 올리지 않는다).
+/docs/
+# 대화상자 확인용 임시 하네스
+/.harness/
+# 로고 원본은 로컬에만 둔다(아이콘을 다시 만들 때 scripts/make-icon.swift가 쓴다).
+/assets/brand/

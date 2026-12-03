@@ -1,0 +1,463 @@
+{
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "open": "Open",
+    "delete": "Delete",
+    "deleteShortcut": "Delete (⌫)",
+    "loading": "Loading…",
+    "page": "Page {{page}}"
+  },
+  "app": {
+    "openPdf": "Open PDF (⌘O)",
+    "dropHint": "Or drag a PDF file here.",
+    "recentFiles": "Recent files",
+    "dropOverlay": "Drop to open"
+  },
+  "tabs": {
+    "close": "Close tab",
+    "openFile": "Open file",
+    "unsaved": "Unsaved changes"
+  },
+  "toolbar": {
+    "open": "Open",
+    "openTitle": "Open (⌘O)",
+    "organize": "Organize pages",
+    "organizeTitle": "Organize pages: reorder, rotate, delete, insert, merge, split (⌘⌥P)",
+    "sidebar": "Sidebar",
+    "sidebarTitle": "Sidebar (⌘⌥S)",
+    "pageNumber": "Page number",
+    "fitWidth": "Fit width",
+    "fitPage": "Fit page",
+    "zoomOut": "Zoom out (⌘-)",
+    "zoomIn": "Zoom in (⌘+)",
+    "zoomToggle": "Fit width ↔ fit page (⌘0 / ⌘9)",
+    "search": "Search",
+    "searchTitle": "Search (⌘F)",
+    "undo": "Undo (⌘Z)",
+    "redo": "Redo (⇧⌘Z)",
+    "saveTitle": "Save (⌘S)",
+    "tools": "Tools",
+    "toolsTitle": "Watermark, security, OCR, compress, convert, print",
+    "print": "Print…"
+  },
+  "annot": {
+    "toolsLabel": "Annotation tools",
+    "colorGroup": "Color",
+    "colorLabel": "Color: {{name}}",
+    "edit": "Edit",
+    "copy": "Copy",
+    "textPlaceholder": "Enter text",
+    "textAria": "Text box contents",
+    "notePlaceholder": "Enter a note",
+    "noteAria": "Note contents",
+    "saveShortcut": "Save (⌘↩)",
+    "tools": {
+      "select": {
+        "label": "Select",
+        "title": "Select · select text (Esc)"
+      },
+      "content": {
+        "label": "Edit content",
+        "title": "Edit content: click a line to edit · ⌥-click for a paragraph · click empty space to add text · move or resize images"
+      },
+      "highlight": {
+        "label": "Highlight",
+        "title": "Highlight: drag across text"
+      },
+      "underline": {
+        "label": "Underline",
+        "title": "Underline: drag across text"
+      },
+      "strikeOut": {
+        "label": "Strikethrough",
+        "title": "Strikethrough: drag across text"
+      },
+      "note": {
+        "label": "Note",
+        "title": "Note: click on the page"
+      },
+      "freeText": {
+        "label": "Text",
+        "title": "Text box: click or drag to create"
+      },
+      "square": {
+        "label": "□",
+        "title": "Rectangle: drag to draw"
+      },
+      "circle": {
+        "label": "○",
+        "title": "Ellipse: drag to draw"
+      },
+      "ink": {
+        "label": "Pen",
+        "title": "Pen: draw freehand"
+      },
+      "redact": {
+        "label": "Redact",
+        "title": "Redact: drag to remove text and image pixels in an area and cover it in black"
+      }
+    },
+    "colors": {
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "pink": "Pink",
+      "red": "Red",
+      "black": "Black"
+    },
+    "types": {
+      "highlight": "Highlight",
+      "underline": "Underline",
+      "strikeOut": "Strikethrough",
+      "ink": "Pen",
+      "square": "Rectangle",
+      "circle": "Ellipse",
+      "freeText": "Text box",
+      "note": "Note"
+    }
+  },
+  "dialogs": {
+    "password": {
+      "title": "Password-protected document",
+      "message": "Enter the password to open {{file}}.",
+      "label": "Password",
+      "retry": "Incorrect password. Try again."
+    },
+    "close": {
+      "title": "Save changes?",
+      "message": "{{file}} has unsaved annotations. If you don't save, your changes will be lost.",
+      "dontSave": "Don't save"
+    },
+    "recovery": {
+      "title": "Recover unsaved changes",
+      "thisDocument": "This document",
+      "message": "{{file}} has annotations that weren't saved last time (auto-backup from {{when}}). After recovering, save to write them to the file.",
+      "discard": "Discard",
+      "recover": "Recover"
+    },
+    "quit": {
+      "title": "You have unsaved documents",
+      "quitWithoutSaving": "Quit without saving",
+      "saveAllAndQuit": "Save all and quit"
+    }
+  },
+  "sidebar": {
+    "thumbs": "Thumbnails",
+    "outline": "Contents",
+    "annots": "Annotations",
+    "search": "Search",
+    "gotoPage": "Go to page {{page}}",
+    "noAnnots": "No annotations. Add some with the tools in the toolbar.",
+    "outlineError": "Couldn't read the table of contents.",
+    "noOutline": "This document has no table of contents.",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "untitled": "(Untitled)"
+  },
+  "search": {
+    "placeholder": "Find in document",
+    "label": "Search text",
+    "caseSensitive": "Match case",
+    "wholeWord": "Whole words",
+    "prev": "Previous (⌘⇧G)",
+    "next": "Next (⌘G)",
+    "firstResult": "First result in {{ms}} ms",
+    "count_one": "{{count}} match",
+    "count_other": "{{count}} matches",
+    "searching_one": "Searching… {{count}} match",
+    "searching_other": "Searching… {{count}} matches",
+    "truncated_one": "{{count}} match (stopped at limit)",
+    "truncated_other": "{{count}} matches (stopped at limit)"
+  },
+  "viewer": {
+    "renderError": "Couldn't render this page",
+    "region": "Document pages"
+  },
+  "content": {
+    "readonly": "This page's content can't be edited",
+    "imageTitle": "Image: drag to move",
+    "resizeTitle": "Resize (⇧: ignore aspect ratio)",
+    "textBlockTitle": "Click: edit line · ⌥-click: edit paragraph · drag: move",
+    "textTitle": "Click: edit · drag: move",
+    "editorLabel": "Edit text",
+    "imageFilter": "Images",
+    "insertImage": "Insert image",
+    "insertImageTitle": "Insert an image at the center of the current page",
+    "replaceImage": "Replace image",
+    "replaceImageTitle": "Replace the selected image with another one",
+    "delete": "Delete",
+    "deleteTitle": "Delete selection (⌫)"
+  },
+  "organize": {
+    "pageCount_one": "{{count}} page",
+    "pageCount_other": "{{count}} pages",
+    "selectedCount_one": "{{count}} page selected",
+    "selectedCount_other": "{{count}} pages selected",
+    "rotateLeft": "⟲ Rotate",
+    "rotateLeftTitle": "Rotate 90° left",
+    "rotateRight": "⟳ Rotate",
+    "rotateRightTitle": "Rotate 90° right",
+    "blankPage": "Blank page",
+    "blankPageTitle": "Insert a blank page after the selection (or at the end)",
+    "importPdf": "Add PDF / merge",
+    "importPdfTitle": "Insert pages from another PDF after the selection (or at the end)",
+    "importPasswordError": "{{file}}: Password-protected PDFs can't be imported yet.",
+    "extract": "Extract",
+    "extractTitle": "Save the selected pages as a new PDF",
+    "extractDefaultName": "{{name}}-pages",
+    "extracted_one": "Saved {{count}} page to {{file}}.",
+    "extracted_other": "Saved {{count}} pages to {{file}}.",
+    "extractFailed": "Couldn't extract pages: {{error}}",
+    "split": "Split…",
+    "splitTitle": "Split into multiple PDFs",
+    "hint": "Drag to reorder · ⌘/⇧-click to select multiple · double-click to open",
+    "splitDialog": {
+      "title": "Split PDF",
+      "folderTitle": "Choose a folder for the split files",
+      "done_one": "Saved {{count}} file: {{files}}",
+      "done_other": "Split into {{count}} files: {{files}}",
+      "failed": "Couldn't split the PDF: {{error}}",
+      "everyLabel": "Pages per file",
+      "every": "pages per file",
+      "byRanges": "Split by page ranges",
+      "rangesPlaceholder": "e.g. 1-3, 4-10, 11-",
+      "rangesLabel": "Page ranges",
+      "summary_one": "Creates {{count}} file. Unsaved changes are included.",
+      "summary_other": "Creates {{count}} files. Unsaved changes are included.",
+      "chooseFolder": "Choose folder…"
+    },
+    "ranges": {
+      "empty": "Enter page ranges, e.g. 1-3, 4-10",
+      "invalid": "Invalid range: \"{{part}}\"",
+      "outOfRange": "Out of range: \"{{part}}\" (1–{{max}})"
+    }
+  },
+  "errors": {
+    "passwordRequired": "This document requires a password.",
+    "wrongPassword": "Incorrect password.",
+    "noSuchDocument": "The document has been closed.",
+    "pageOutOfRange": "Page out of range: {{page}}",
+    "io": "Couldn't open the file: {{message}}",
+    "pdf": "Couldn't read the PDF: {{message}}",
+    "engine": "PDF engine error: {{message}}"
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Settings (⌘,)",
+    "language": "Language",
+    "theme": "Appearance",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "zoom": "Default zoom",
+    "zooms": {
+      "fitWidth": "Fit width",
+      "fitPage": "Fit page"
+    },
+    "backup": "Auto backup",
+    "backupOff": "Off",
+    "seconds_one": "Every {{count}} second",
+    "seconds_other": "Every {{count}} seconds",
+    "minutes_one": "Every {{count}} minute",
+    "minutes_other": "Every {{count}} minutes",
+    "backupHint": "Unsaved changes are backed up and restored the next time you open the file if the app quits unexpectedly.",
+    "notices": "Open source notices…"
+  },
+  "notices": {
+    "title": "Open source notices",
+    "intro": "TheSentPDF uses the open source software below. Select an item to see its license.",
+    "search": "Search by name or license",
+    "loading": "Loading…",
+    "count_one": "{{count}} component",
+    "count_other": "{{count}} components"
+  },
+  "form": {
+    "highlight": "Form",
+    "highlightTitle": "Highlight {{count}} form fields",
+    "required": "required"
+  },
+  "decor": {
+    "button": "Watermark",
+    "buttonTitle": "Watermark, header/footer, page numbers",
+    "title": "Watermark & Header/Footer",
+    "tabs": {
+      "watermark": "Watermark",
+      "headerFooter": "Header/Footer"
+    },
+    "kind": "Watermark type",
+    "text": "Text",
+    "image": "Image",
+    "pickImage": "Choose image…",
+    "noImage": "No image chosen",
+    "imageScale": "Image size (page width)",
+    "textLabel": "Text",
+    "textPlaceholder": "e.g. CONFIDENTIAL, DRAFT",
+    "size": "Size (pt)",
+    "color": "Color",
+    "bold": "Bold",
+    "opacity": "Opacity",
+    "rotation": "Rotation",
+    "tiled": "Repeat across page",
+    "behind": "Place behind content",
+    "pages": "Pages",
+    "pageKinds": {
+      "all": "All pages",
+      "odd": "Odd pages",
+      "even": "Even pages",
+      "range": "Range"
+    },
+    "from": "From page",
+    "to": "To page",
+    "slots": {
+      "0": "Top left",
+      "1": "Top center",
+      "2": "Top right",
+      "3": "Bottom left",
+      "4": "Bottom center",
+      "5": "Bottom right"
+    },
+    "tokens": "{page} page number · {total} page count · {date} today",
+    "margin": "Margin (pt)",
+    "start": "Start number",
+    "apply": "Apply",
+    "removeWatermark": "Remove watermark",
+    "removeHeaderFooter": "Remove header/footer",
+    "fileWatermark": "This document already has a watermark. Applying replaces it.",
+    "fileHeaderFooter": "This document already has a header/footer. Applying replaces it.",
+    "needText": "Enter watermark text to apply.",
+    "needImage": "Choose an image to apply.",
+    "needSlot": "Enter text in at least one box to apply."
+  },
+  "redact": {
+    "hint": "Drag to mark areas to redact. Click a mark to remove it.",
+    "layerLabel": "Choose area to redact",
+    "leftover": "{{count}} characters could not be removed from the redacted area (e.g. inside forms or groups). Please check.",
+    "findPlaceholder": "Word to find and mark",
+    "find": "Mark All",
+    "found": "Marked {{count}}",
+    "apply": "Apply Redactions ({{count}})",
+    "clear": "Clear Marks",
+    "removeMark": "Remove this mark"
+  },
+  "security": {
+    "button": "Security",
+    "buttonTitle": "Document password & permissions",
+    "title": "Document Security",
+    "userPassword": "Open password",
+    "confirm": "Confirm open password",
+    "userHint": "Leave empty to let anyone open the file and only restrict the permissions below.",
+    "permissions": "Allow",
+    "print": "Printing",
+    "copy": "Copying text & images",
+    "edit": "Editing pages",
+    "annotate": "Comments & form filling",
+    "ownerPassword": "Permissions password",
+    "ownerHint": "Needed to change permissions. Empty means the same as the open password.",
+    "apply": "Apply (on save)",
+    "remove": "Remove password",
+    "mismatch": "The passwords do not match.",
+    "nothing": "Enter an open password or restrict permissions.",
+    "needOwner": "A permissions password is needed to only restrict permissions.",
+    "statusNone": "This document has no password.",
+    "statusEncrypted": "This document is password-protected.",
+    "statusPendingSet": "The password below is applied when you save.",
+    "statusPendingRemove": "The password is removed when you save.",
+    "nonAscii": "Passwords with non-ASCII characters may not open in macOS Preview. Other apps (Acrobat, Chrome) open them."
+  },
+  "ocr": {
+    "button": "OCR",
+    "buttonTitle": "Recognize text in scanned pages to make them searchable (OCR)",
+    "title": "Recognize Text (OCR)",
+    "intro": "Recognizes Korean and English text in scanned pages on this Mac and adds an invisible text layer. The page looks the same and becomes searchable, selectable and copyable.",
+    "pages": "Pages to recognize",
+    "scopes": {
+      "checking": "Finding pages without text…",
+      "scanned": "Pages without text ({{count}})",
+      "current": "Current page ({{page}})",
+      "all": "All pages ({{count}})"
+    },
+    "duplicateHint": "Pages that already have text may show the same text twice in search.",
+    "start": "Start",
+    "progress": "Recognized {{done}} / {{total}} pages",
+    "done": "Recognized {{words}} words on {{pages}} pages. ⌘Z undoes it.",
+    "banner": "This looks like a scanned document. Recognize text to make it searchable and copyable."
+  },
+  "compress": {
+    "button": "Compress",
+    "buttonTitle": "Reduce file size",
+    "title": "Reduce File Size",
+    "intro": "Saves a smaller copy of the current document (including edits) under a new name. The open document is unchanged.",
+    "level": "Compression",
+    "levels": {
+      "low": {
+        "label": "Low",
+        "desc": "Keeps image quality (for print). Only removes duplicates and unused data."
+      },
+      "medium": {
+        "label": "Medium",
+        "desc": "For screen and email. Large images are reduced to about 150 dpi."
+      },
+      "high": {
+        "label": "High",
+        "desc": "Smallest. Images are reduced to about 100 dpi and compressed more."
+      }
+    },
+    "calculating": "Calculating the new size…",
+    "preview": "{{from}} → about {{to}} ({{ratio}}% smaller)",
+    "noGain": "This level cannot make it smaller ({{size}}).",
+    "save": "Save As…",
+    "suffix": "compressed",
+    "saved": "Saved {{name}} ({{size}}, {{ratio}}% smaller)"
+  },
+  "convert": {
+    "exportButton": "Export Images",
+    "exportButtonTitle": "Save pages as PNG or JPEG files",
+    "combineButton": "Images→PDF",
+    "combineButtonTitle": "Combine images into one PDF",
+    "combineButtonLong": "Create PDF from Images",
+    "exportTitle": "Export Pages as Images",
+    "format": "Format",
+    "dpi": "Resolution",
+    "dpis": {
+      "72": "72 dpi (screen)",
+      "150": "150 dpi (standard)",
+      "300": "300 dpi (print)",
+      "600": "600 dpi (high)"
+    },
+    "quality": "JPEG quality",
+    "scopes": {
+      "all": "All pages ({{count}})",
+      "current": "Current page ({{page}})"
+    },
+    "exportHint": "Saves one file per page in the chosen folder, like {{name}}. Files with the same name are replaced.",
+    "exportStart": "Choose Folder & Save…",
+    "progress": "Saved {{done}} / {{total}} pages",
+    "exported": "Saved {{count}} pages to {{dir}}",
+    "combineTitle": "Create PDF from Images",
+    "combineIntro": "Combines photos and scans into one PDF in order. JPEGs are added as-is without quality loss.",
+    "files": "Images",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove",
+    "noFiles": "No images chosen yet.",
+    "addImages": "Add Images…",
+    "pageSize": "Page size",
+    "layouts": {
+      "fit": "Fit to image",
+      "a4": "A4",
+      "letter": "Letter"
+    },
+    "margin": "Margin",
+    "margins": {
+      "0": "None",
+      "18": "Narrow",
+      "36": "Normal"
+    },
+    "make": "Create PDF…",
+    "defaultName": "Images"
+  }
+}
