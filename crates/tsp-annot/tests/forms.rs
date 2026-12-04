@@ -236,3 +236,116 @@ fn set_values_save_and_reopen() {
         .unwrap();
     assert_eq!(same, corpus());
 }
+
+/// macOS 미리보기(Quartz)가 저장한 양식처럼: `/Fields`가 페이지의 위젯이 아닌 **똑같은 사본**
+/// (어느 페이지에도 없는 객체)을 가리킨다. 페이지 위젯을 필드로 읽고, 값은 사본에도 맞춰 쓴다.
+fn quartz_duplicated() -> (Vec<u8>, Vec<(String, lopdf::ObjectId)>) {
+    use lopdf::{Document, Object};
+    let mut doc = Document::load_mem(&corpus()).unwrap();
+    let acro = doc
+        .catalog()
+        .unwrap()
+        .get(b"AcroForm")
+        .unwrap()
+        .as_reference()
+        .unwrap();
+    let fields = doc
+        .get_dictionary(acro)
+        .unwrap()
+        .get(b"Fields")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .clone();
+    let mut copies = Vec::new();
+    let mut new_fields = Vec::new();
+    for f in fields {
+        let id = f.as_reference().unwrap();
+        let d = doc.get_dictionary(id).unwrap().clone();
+        let standalone = d.has(b"Rect") && !d.has(b"Kids");
+        if standalone {
+            let name = String::from_utf8_lossy(d.get(b"T").unwrap().as_str().unwrap()).into_owned();
+            let mut copy = d;
+            copy.remove(b"P");
+            let cid = doc.add_object(copy);
+            copies.push((name, cid));
+            new_fields.push(Object::Reference(cid));
+        } else {
+            new_fields.push(Object::Reference(id));
+        }
+    }
+    doc.get_dictionary_mut(acro)
+        .unwrap()
+        .set("Fields", Object::Array(new_fields));
+    let mut out = Vec::new();
+    doc.save_to(&mut out).unwrap();
+    (out, copies)
+}
+
+#[test]
+fn quartz_duplicated_fields_are_editable() {
+    let (bytes, copies) = quartz_duplicated();
+    assert!(
+        copies.iter().any(|(n, _)| n == "name"),
+        "사본이 만들어져야 한다"
+    );
+    let file = load(bytes);
+    let f = file.fields().to_vec();
+    let mut names: Vec<&str> = f.iter().map(|x| x.name.as_str()).collect();
+    names.sort();
+    let mut want = vec![
+        "name",
+        "memo",
+        "id",
+        "addr.city",
+        "addr.zip",
+        "agree",
+        "plan",
+        "country",
+        "page2",
+        "color",
+    ];
+    want.sort();
+    assert_eq!(names, want, "모든 필드를 한 번씩 읽는다");
+
+    let name = by_name(&f, "name");
+    assert_eq!(name.value, text("Kim"));
+    let copy_of_name = copies.iter().find(|(n, _)| n == "name").unwrap().1;
+    assert_ne!(
+        name.widgets[0].obj, copy_of_name,
+        "페이지에 있는 위젯을 쓴다"
+    );
+
+    let mut form = file.form_values();
+    form.insert(name.id.clone(), text("김덕호"));
+    let out = file
+        .build_full(
+            &file.identity_pages(),
+            file.annotations(),
+            &form,
+            &Default::default(),
+            None,
+        )
+        .unwrap();
+    let again = load(out.clone());
+    assert_eq!(by_name(again.fields(), "name").value, text("김덕호"));
+    // `/Fields`의 사본도 같은 값(필드 목록으로 값을 읽는 뷰어용)
+    let doc = lopdf::Document::load_mem(&out).unwrap();
+    let v = doc
+        .get_dictionary(copy_of_name)
+        .unwrap()
+        .get(b"V")
+        .unwrap()
+        .as_str()
+        .unwrap()
+        .to_vec();
+    assert_eq!(v, tsp_annot_text_bytes("김덕호"));
+}
+
+fn tsp_annot_text_bytes(s: &str) -> Vec<u8> {
+    let mut v = vec![0xFE, 0xFF];
+    for u in s.encode_utf16() {
+        v.extend_from_slice(&u.to_be_bytes());
+    }
+    v
+}

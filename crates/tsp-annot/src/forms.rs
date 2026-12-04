@@ -109,6 +109,10 @@ pub struct Field {
     pub style: TextStyle,
     #[serde(skip)]
     pub obj: ObjectId,
+    /// `/Fields`에만 있는 똑같은 사본(어느 페이지에도 없는 객체). macOS 미리보기(Quartz)가
+    /// 저장한 양식에서 생긴다. 값을 쓸 때 `/V`를 함께 맞춘다.
+    #[serde(skip)]
+    pub(crate) twins: Vec<ObjectId>,
 }
 
 /// 필드 ID → 현재 값.
@@ -225,25 +229,91 @@ pub fn read_fields(doc: &Document, pages: &[ObjectId]) -> Vec<Field> {
     let Some(Object::Array(fields)) = get(doc, acro, b"Fields") else {
         return Vec::new();
     };
+    // 페이지 위젯을 (이름, 자리)로: 페이지에 없는 `/Fields` 항목의 짝을 찾는다.
+    let mut on_page: HashMap<(Vec<u8>, [i64; 4]), ObjectId> = HashMap::new();
+    for &w in page_of.keys() {
+        if let Some(key) = doc.get_dictionary(w).ok().and_then(|d| twin_key(doc, d)) {
+            on_page.entry(key).or_insert(w);
+        }
+    }
     let mut out = Vec::new();
     let mut seen = HashSet::new();
     let ctx = Ctx {
         doc,
         page_of: &page_of,
         page_index: &page_index,
+        on_page: &on_page,
     };
     for f in fields {
         if let Ok(id) = f.as_reference() {
             ctx.walk(id, &root, 0, &mut seen, &mut out);
         }
     }
+    // `/Fields`에서 닿지 않은 페이지 위젯도 필드로(필드 목록이 빠졌거나 사본을 가리키는 파일).
+    let mut covered: HashSet<ObjectId> = out
+        .iter()
+        .flat_map(|f| f.widgets.iter().map(|w| w.obj))
+        .collect();
+    for &p in pages {
+        for a in crate::pdf::annot_refs(doc, p) {
+            if covered.contains(&a) || seen.contains(&a) {
+                continue;
+            }
+            let Ok(d) = doc.get_dictionary(a) else {
+                continue;
+            };
+            if !is_widget(d) {
+                continue;
+            }
+            let top = top_field(doc, a);
+            if seen.contains(&top) {
+                continue;
+            }
+            let before = out.len();
+            ctx.walk(top, &root, 0, &mut seen, &mut out);
+            covered.extend(
+                out[before..]
+                    .iter()
+                    .flat_map(|f| f.widgets.iter().map(|w| w.obj)),
+            );
+        }
+    }
     out
+}
+
+/// 맨 위 조상 필드(`/Parent`를 따라간다).
+fn top_field(doc: &Document, id: ObjectId) -> ObjectId {
+    let mut cur = id;
+    for _ in 0..32 {
+        match doc
+            .get_dictionary(cur)
+            .ok()
+            .and_then(|d| d.get(b"Parent").ok())
+            .and_then(|o| o.as_reference().ok())
+        {
+            Some(p) if doc.get_dictionary(p).is_ok() => cur = p,
+            _ => break,
+        }
+    }
+    cur
+}
+
+/// 홀로 선 위젯 필드의 (이름, 자리). 짝 찾기에 쓴다.
+fn twin_key(doc: &Document, d: &Dictionary) -> Option<(Vec<u8>, [i64; 4])> {
+    if !is_widget(d) || d.has(b"Kids") || d.has(b"Parent") {
+        return None;
+    }
+    let t = get(doc, d, b"T")?.as_str().ok()?.to_vec();
+    let r = crate::pdf::rect_of(d)?;
+    let q = |v: f32| (v * 100.0).round() as i64;
+    Some((t, [q(r.x0), q(r.y0), q(r.x1), q(r.y1)]))
 }
 
 struct Ctx<'a> {
     doc: &'a Document,
     page_of: &'a HashMap<ObjectId, u32>,
     page_index: &'a HashMap<ObjectId, u32>,
+    on_page: &'a HashMap<(Vec<u8>, [i64; 4]), ObjectId>,
 }
 
 impl Ctx<'_> {
@@ -262,6 +332,20 @@ impl Ctx<'_> {
         let Ok(d) = doc.get_dictionary(id) else {
             return;
         };
+        // 어느 페이지에도 없는 홀로 선 위젯이면 페이지에 있는 똑같은 위젯(짝)을 대신 읽는다.
+        if !self.page_of.contains_key(&id)
+            && !self.has_page(d)
+            && let Some(&twin) = twin_key(doc, d).and_then(|k| self.on_page.get(&k))
+            && twin != id
+            && !seen.contains(&twin)
+        {
+            let before = out.len();
+            self.walk(twin, parent, depth + 1, seen, out);
+            if let Some(f) = out[before..].iter_mut().find(|f| f.obj == twin) {
+                f.twins.push(id);
+            }
+            return;
+        }
         let mut inh = parent.clone();
         if let Some(t) = d.get(b"T").ok().and_then(|o| text(doc, o)) {
             inh.name = if parent.name.is_empty() {
@@ -316,6 +400,12 @@ impl Ctx<'_> {
         if let Some(f) = self.field(id, &inh, &widget_ids) {
             out.push(f);
         }
+    }
+
+    fn has_page(&self, d: &Dictionary) -> bool {
+        d.get(b"P")
+            .and_then(Object::as_reference)
+            .is_ok_and(|p| self.page_index.contains_key(&p))
     }
 
     fn field(&self, id: ObjectId, inh: &Inherited, widget_ids: &[ObjectId]) -> Option<Field> {
@@ -449,6 +539,7 @@ impl Ctx<'_> {
                 align: inh.q.clamp(0, 2) as u8,
             },
             obj: id,
+            twins: Vec::new(),
         })
     }
 }
@@ -598,6 +689,21 @@ pub(crate) fn write_changes(
                     fd.remove(b"I");
                 }
             }
+        }
+        // 사본에도 같은 값(`/V`, `/I`)
+        for &t in &f.twins {
+            let Some(mut td) = take(t, &mut edited) else {
+                continue;
+            };
+            for key in [&b"V"[..], b"I"] {
+                match fd.get(key) {
+                    Ok(o) => td.set(key, o.clone()),
+                    Err(_) => {
+                        td.remove(key);
+                    }
+                }
+            }
+            edited.insert(t, td);
         }
         edited.insert(f.obj, fd);
 
